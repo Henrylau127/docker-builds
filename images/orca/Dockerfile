@@ -46,4 +46,4 @@ ENV PATH=/opt/orca-server/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:
 USER node
 WORKDIR /home/node
 ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
-CMD ["serve", "--bind", "127.0.0.1", "--port", "6768", "--refuse-public", "--no-pairing"]
+CMD ["serve", "--bind", "127.0.0.1", "--port", "6768", "--refuse-public"]
