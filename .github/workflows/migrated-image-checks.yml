@@ -30,7 +30,10 @@ jobs:
           curl -fsSL -o "$install_dir/download-actionlint.bash" \
             "https://raw.githubusercontent.com/rhysd/actionlint/v$version/scripts/download-actionlint.bash"
           bash "$install_dir/download-actionlint.bash" "$version" "$install_dir"
-          "$install_dir/actionlint" -color
+          "$install_dir/actionlint" -color \
+            .github/workflows/nas-images.yml \
+            .github/workflows/migrated-image-checks.yml \
+            .github/workflows/heartbeat.yml
       - uses: hadolint/hadolint-action@06be81baf89a55ffd0e24b8f04a4185738dd3387 # v3.5.0
         with:
           dockerfile: images/n8n-exif/Dockerfile

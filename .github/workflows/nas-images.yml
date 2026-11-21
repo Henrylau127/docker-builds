@@ -146,7 +146,7 @@ jobs:
           echo 'latest=true' >> "$GITHUB_OUTPUT"
           mkdir -p .ci
           printf '%s\n' "$BUILD_KEY" > ".ci/$IMAGE_NAME-published"
-          printf 'Published `%s:latest` and `%s:%s` after verification.\n' "$image" "$image" "$IMAGE_TAG" >> "$GITHUB_STEP_SUMMARY"
+          printf "Published \`%s:latest\` and \`%s:%s\` after verification.\n" "$image" "$image" "$IMAGE_TAG" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Record successful publication
         if: steps.publish.outputs.latest == 'true'
