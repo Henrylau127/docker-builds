@@ -1,0 +1,30 @@
+#!/bin/sh
+set -eu
+
+version=${CURSOR_VERSION:?Cursor version is required}
+printf '%s\n' "$version" | grep -Eq '^[0-9]{4}\.[0-9]{2}\.[0-9]{2}-[0-9a-f]+$'
+
+versions="$HOME/.local/share/cursor-agent/versions"
+target="$versions/$version"
+bin="$HOME/.local/bin"
+mkdir -p "$versions" "$bin"
+
+# Download directly from Cursor. Keep the last working launcher until the new
+# release has unpacked and started successfully.
+if [ ! -x "$target/cursor-agent" ]; then
+    temp=$(mktemp -d "$versions/.download.XXXXXX")
+    trap 'rm -rf "$temp"' EXIT
+    mkdir "$temp/package"
+    curl -fsSL --retry 2 --retry-max-time 45 --connect-timeout 10 --max-time 45 \
+        --proto '=https' --proto-redir '=https' \
+        "https://downloads.cursor.com/lab/$version/linux/x64/agent-cli-package.tar.gz" \
+        -o "$temp/cursor.tar.gz"
+    tar -xzf "$temp/cursor.tar.gz" -C "$temp/package" --strip-components=1
+    "$temp/package/cursor-agent" --version
+    mv -T "$temp/package" "$target"
+fi
+
+launcher=$(mktemp -d "$bin/.cursor-link.XXXXXX")
+ln -s "$target/cursor-agent" "$launcher/cursor-agent"
+mv -Tf "$launcher/cursor-agent" "$bin/cursor-agent"
+rmdir "$launcher"
